@@ -1,0 +1,130 @@
+{
+  "status": "completed_synthetic_pilot",
+  "clinical_validation": false,
+  "config": {
+    "experiment": "q01",
+    "profile": "toy",
+    "seed": 17,
+    "shape": [
+      32,
+      32,
+      32
+    ],
+    "working_shape": [
+      40,
+      40,
+      40
+    ],
+    "spacings_mm": [
+      [
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        2.0
+      ]
+    ],
+    "orientations": [
+      "identity",
+      "permuted_flipped"
+    ],
+    "noise_std": [
+      0.0,
+      0.15
+    ],
+    "radii_mm": {
+      "sphere": [
+        6.0,
+        6.0,
+        6.0
+      ],
+      "ellipsoid": [
+        5.0,
+        7.0,
+        4.0
+      ],
+      "cuboid": [
+        5.0,
+        6.0,
+        4.0
+      ]
+    },
+    "working_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "threshold": 0.5
+  },
+  "config_sha256": "9fadc4877a307f11ceda2589f57e0e300eec6fd636b301008efb3e2e3367e634",
+  "input_hashes": {
+    "sphere-000": "6e7577988176f7f94f464b27595d0cf104256b0f1fdef6f9d33741754b4bf7c4",
+    "sphere-000-affine": "495a49464155b1d55df0491867cceeda0a06bcfc4a60c87a211a6d71ba026e77",
+    "sphere-001": "950ca5ae3f30bd27321c8d3946a33787e7edc6da66445d797626cedafeca22db",
+    "sphere-001-affine": "495a49464155b1d55df0491867cceeda0a06bcfc4a60c87a211a6d71ba026e77",
+    "sphere-002": "6e7577988176f7f94f464b27595d0cf104256b0f1fdef6f9d33741754b4bf7c4",
+    "sphere-002-affine": "0b9816897b9c421e11ee8f5b273e011da33409368dfd86e3dd409959381f200a",
+    "sphere-003": "7e05a10981b3c5a71b8db3091303c791428bba1437edb9d6acf5aac3ddea12d5",
+    "sphere-003-affine": "0b9816897b9c421e11ee8f5b273e011da33409368dfd86e3dd409959381f200a",
+    "sphere-004": "9bbed65dac8adc524bed9bea48a9064fbac1ebc24d3baff421ee8c66859e6054",
+    "sphere-004-affine": "1ce20ccab72fbb93f2ce4ca444cbba35b0ae9a5458d6fb535a24b21d1af70d3a",
+    "sphere-005": "c082b8f442242c9031eabdb712abfc7a129c55c4d3040143c0b12b6ef35b4bf8",
+    "sphere-005-affine": "1ce20ccab72fbb93f2ce4ca444cbba35b0ae9a5458d6fb535a24b21d1af70d3a",
+    "sphere-006": "9bbed65dac8adc524bed9bea48a9064fbac1ebc24d3baff421ee8c66859e6054",
+    "sphere-006-affine": "f03080603d5cd08e6c0a987da13358e44f46019112f59bf509f4537902833d38",
+    "sphere-007": "987c58753cfb96c00c98221ac1f5422e4700effcc271e12cbdd22f0a98eaff06",
+    "sphere-007-affine": "f03080603d5cd08e6c0a987da13358e44f46019112f59bf509f4537902833d38",
+    "ellipsoid-008": "6aaf7c8ee10133a41f32a347a2b6577f757649b95aef46260d1a901fb9b2a685",
+    "ellipsoid-008-affine": "495a49464155b1d55df0491867cceeda0a06bcfc4a60c87a211a6d71ba026e77",
+    "ellipsoid-009": "7aaea208124f9ae6c8d73fea1682e9c540b88c16203a6f6385b41e81f85e838a",
+    "ellipsoid-009-affine": "495a49464155b1d55df0491867cceeda0a06bcfc4a60c87a211a6d71ba026e77",
+    "ellipsoid-010": "ac3ea829289a25f7c4df942be373942d68f7ec714bc6d7a89ef88941b573ae7c",
+    "ellipsoid-010-affine": "0b9816897b9c421e11ee8f5b273e011da33409368dfd86e3dd409959381f200a",
+    "ellipsoid-011": "27f248d898d4f856a036431b438a2ada33ea3418ee450f70e3fbfd38579bf2fb",
+    "ellipsoid-011-affine": "0b9816897b9c421e11ee8f5b273e011da33409368dfd86e3dd409959381f200a",
+    "ellipsoid-012": "363c084652a5b165346c978cac000ade360235fdab97ceb07ffb7c79c1844e05",
+    "ellipsoid-012-affine": "1ce20ccab72fbb93f2ce4ca444cbba35b0ae9a5458d6fb535a24b21d1af70d3a",
+    "ellipsoid-013": "2c22716dde4df94b352551fba53253ca10f4ee32752df8a6c9126cbcb0010cf0",
+    "ellipsoid-013-affine": "1ce20ccab72fbb93f2ce4ca444cbba35b0ae9a5458d6fb535a24b21d1af70d3a",
+    "ellipsoid-014": "23324fb3e3675101ad5a72f254a3db2afae084b597ee219b41a9082a889ad8c5",
+    "ellipsoid-014-affine": "f03080603d5cd08e6c0a987da13358e44f46019112f59bf509f4537902833d38",
+    "ellipsoid-015": "e3322bc4a98479d1773e099f42c592b2a91316f02d4ba57ec4e26dde1aad998e",
+    "ellipsoid-015-affine": "f03080603d5cd08e6c0a987da13358e44f46019112f59bf509f4537902833d38",
+    "cuboid-016": "5a24b62e3b879db2615b4f6c8fddc5b95ad00915e0d415f3f564ea6518e7b68d",
+    "cuboid-016-affine": "495a49464155b1d55df0491867cceeda0a06bcfc4a60c87a211a6d71ba026e77",
+    "cuboid-017": "408d2880f116ee4cc2b91a4fc0e064ee8b6c5eaa7342410387567b5c4f924c9e",
+    "cuboid-017-affine": "495a49464155b1d55df0491867cceeda0a06bcfc4a60c87a211a6d71ba026e77",
+    "cuboid-018": "a883931e2de46134baf2842938b3c5d1ea0f5060a66b32a92935bd93f9edd494",
+    "cuboid-018-affine": "0b9816897b9c421e11ee8f5b273e011da33409368dfd86e3dd409959381f200a",
+    "cuboid-019": "7b1bc513803c30fd128ea13c3b26b4c8a8d13cb68e82e6c878050173ebd14cd2",
+    "cuboid-019-affine": "0b9816897b9c421e11ee8f5b273e011da33409368dfd86e3dd409959381f200a",
+    "cuboid-020": "4fdb4a3ab72003d75d7bf968969cc0f672fcc6f3ae72ccea70dd5e9fc7f2ae48",
+    "cuboid-020-affine": "1ce20ccab72fbb93f2ce4ca444cbba35b0ae9a5458d6fb535a24b21d1af70d3a",
+    "cuboid-021": "c5e5a1f4646bfb560a06ab325dbf10168be6f0fd7707d6a32beada340b777ec6",
+    "cuboid-021-affine": "1ce20ccab72fbb93f2ce4ca444cbba35b0ae9a5458d6fb535a24b21d1af70d3a",
+    "cuboid-022": "60c07d408cce082c72121a1c70b2d95109c273a2735d748096f8f218e6cd7ad2",
+    "cuboid-022-affine": "f03080603d5cd08e6c0a987da13358e44f46019112f59bf509f4537902833d38",
+    "cuboid-023": "89a4dbbce551638d1c27cad792c85607d88a159cebdfab9b7170782167c777e1",
+    "cuboid-023-affine": "f03080603d5cd08e6c0a987da13358e44f46019112f59bf509f4537902833d38"
+  },
+  "git_commit": null,
+  "source_sha256": "2755fb7358caa3253b7c5fb243e6d55ff3730c4434fcd7143e628c942dd3c9fd",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0"
+  },
+  "duration_seconds": 1.0523017170000912,
+  "limitations": [
+    "Synthetic voxel-center phantoms only; no patient or scanner evidence.",
+    "HD95 uses boundary voxel centers, not continuous surface distances.",
+    "No independent CT cohort, uncertainty intervals or reference-method reproduction yet."
+  ],
+  "metric_rows": 5,
+  "case_rows": 74
+}

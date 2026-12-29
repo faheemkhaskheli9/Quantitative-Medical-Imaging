@@ -1,13 +1,21 @@
 # Ordered implementation backlog
 
 ## Execution policy
-All tasks below are open; this is the authoritative backlog. Work in dependency order, pick the earliest unblocked priority, and update task status with commit, tests, actual artifacts and unresolved limitations. One logical change per commit; run relevant tests, lint and smoke run before committing. Do not mark experiments complete before real execution and inspection. Record literature/source links and adversarial review in an experiment note before implementing each method. Do not regenerate the backlog instead of implementing open work. Reassess scope after actual pilot data, resource measurements and research review.
+Tasks below are OPEN unless explicitly tracked in the implementation status; this is the authoritative backlog. Work in dependency order, pick the earliest unblocked priority, and update task status with commit, tests, actual artifacts and unresolved limitations. One logical change per commit; run relevant tests, lint and smoke run before committing. Do not mark experiments complete before real execution and inspection. Record literature/source links and adversarial review in an experiment note before implementing each method. Do not regenerate the backlog instead of implementing open work. Reassess scope after actual pilot data, resource measurements and research review.
 
 Statuses: OPEN / IN PROGRESS / BLOCKED / DONE. P0 = foundation/MVP; P1 = core research; P2 = expansion conditional on evidence/access. All acceptance criteria are engineering/research targets, not clinical standards. Every experiment must have versioned configuration, data provenance, fixed splits, actual results, code commit, reproduced commands and limitations. Negative results count; fabricated values never count.
 
+## Implementation status — basic code (2026-12-29)
+
+QMI-001, QMI-003–006 and QMI-008: IN PROGRESS (runnable geometry/phantom pilot, six tests, local wheel and installed CLI verified). QMI-002 and QMI-007 remain OPEN. NIfTI/DICOM adapters, full literature audit, independent metric validation, CT data/training, uncertainty and full Q01 methodology remain incomplete.
+
+**Actual verification:** `python -m unittest discover -s tests -v`, source compilation, offline wheel build, wheel installation without fetching dependencies, and installed CLI rerun with byte-identical aggregate metrics passed. The [example report](examples/pilot/run.json) records actual configuration/source/input hashes and limitations. Ruff was unavailable locally; CI workflow configured, hosted CI not yet verified. No clinical data used. 24 digital phantom configurations, 74 case/method rows, 5 aggregate rows. Exact matched-Dice fixtures have signed volume errors −0.008 and +0.012 mL, in the toy setting.
+
+Next: finish incomplete foundation acceptance criteria and full method/rights review before expanding. Do not mark M0 complete from this smoke pilot.
+
 ## Active implementation cycle — 2026-12-29
 
-**Focus:** Q01, the first geometry/phantom benchmark. This is a six-week portfolio cycle across the three medical research repositories, with approximately 40 focused hours allocated here (weeks 1–2). Estimates assume 4 hours/day, 5 days/week; finish gates rather than claiming completion on a calendar. All task statuses remain OPEN until verified.
+**Focus:** Q01, the first geometry/phantom benchmark. This is a six-week portfolio cycle across the three medical research repositories, with approximately 40 focused hours allocated here (weeks 1–2). Estimates assume 4 hours/day, 5 days/week; finish gates rather than claiming completion on a calendar. Task statuses are tracked below; no experiment is complete until verified.
 
 | Working block | Existing tasks | Concrete output and acceptance check |
 |---|---|---|
@@ -52,7 +60,7 @@ This expands the active cycle rather than creating a second backlog. The portfol
 **Release B gate:** all required dependencies and real held-out Q02 outputs verified; otherwise leave M1 incomplete with specific blocker. After 90 days: QMI-012–013 (spacing/noise robustness + case-level measurement intervals), then separately QMI-014–018 only when PET/MRI data and physics assumptions are valid. Defer learned reconstruction, radiomics and clinical studies until those gates.
 
 ### Engineering and evidence contract
-- CLI and proposed commands are plans, not currently executable. CI: `ruff check .`, `pytest -q`, plus an offline toy smoke. Pin actual dependency versions after installation; no patient images, checkpoints or private metadata in git.
+- The Q01 pilot CLI is implemented; additional planned commands are not. CI: `ruff check .`, `pytest -q`, plus an offline toy smoke. Pin actual dependency versions after installation; no patient images, checkpoints or private metadata in git.
 - Each `runs/<run_id>/` includes `run.json` (commit/config/data hashes, units, actual seeds, hardware, duration, status), `metrics.csv`, `cases.csv` (synthetic or permitted pseudonymous identifiers only), failure log and figures; commit only safe aggregate results and reproducibility instructions. Add `experiments/Q01.md` and `experiments/Q02.md` with protocol, prior-art comparison and results; no results until executed.
 - Stop if geometry/units fail, labels do not align, or held-out split is contaminated. A negative result is acceptable, an unverifiable claim is not. Prioritize CPU geometry/phantom software on 16 GB RAM/6 GB VRAM; measure actual memory before 3D training.
 

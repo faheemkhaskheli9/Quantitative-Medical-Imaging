@@ -1,6 +1,22 @@
 # Quantitative Medical Imaging
 
-**Status:** Research plan and technical specifications; implementation, measurements and validation pending.
+**Status:** Basic CPU implementation and synthetic Q01 pilot executed; CT, NIfTI/DICOM and clinical validation are pending.
+
+## Quickstart: implemented synthetic pilot (v0.1.0)
+
+Validated 3-D affine volume, deterministic sphere/ellipsoid/cuboid phantoms, physical resampling, threshold/connected-component segmentation, volume and centroid measurements, Dice and boundary-center HD95. The pilot includes an equal-Dice/different-volume-error control.
+
+```bash
+python -m venv .venv
+# Activate the virtual environment for your operating system.
+python -m pip install -c requirements-lock.txt -e .
+python -m unittest discover -s tests -v
+qmi run q01 --profile toy --config configs/q01_toy.json --output runs/q01-toy
+```
+
+The output directory must be new; choose another path for repeat runs. It contains a run manifest, case-level CSV and metric summary. See [measured synthetic example](examples/pilot/README.md), [metrics](examples/pilot/metrics.csv) and [provenance](examples/pilot/run.json). 24 digital phantom configurations, 74 case/method rows, 5 aggregate rows. Exact matched-Dice fixtures have signed volume errors −0.008 and +0.012 mL, in the toy setting.
+
+Local source tests, wheel build and installed CLI reproduction passed on Python 3.12; Ruff and hosted CI are configured but were not executed locally. Synthetic pilot only, not patient care or a claim of research novelty. The [backlog](BACKLOG.md) tracks incomplete scope.
 
 ## Mission
 Build reproducible algorithms and evaluation pipelines that preserve and quantify physically and biologically meaningful information in medical images. Study the relationships between acquisition/reconstruction, preprocessing, segmentation, image-derived measurements and uncertainty. The objective is accurate scientific measurement with explicit units and error analysis, not diagnosis or automated treatment planning.

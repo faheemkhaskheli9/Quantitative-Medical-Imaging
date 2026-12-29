@@ -1,0 +1,58 @@
+{
+  "experiment": "q01",
+  "profile": "toy",
+  "seed": 17,
+  "shape": [
+    32,
+    32,
+    32
+  ],
+  "working_shape": [
+    40,
+    40,
+    40
+  ],
+  "spacings_mm": [
+    [
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      2.0
+    ]
+  ],
+  "orientations": [
+    "identity",
+    "permuted_flipped"
+  ],
+  "noise_std": [
+    0.0,
+    0.15
+  ],
+  "radii_mm": {
+    "sphere": [
+      6.0,
+      6.0,
+      6.0
+    ],
+    "ellipsoid": [
+      5.0,
+      7.0,
+      4.0
+    ],
+    "cuboid": [
+      5.0,
+      6.0,
+      4.0
+    ]
+  },
+  "working_spacing_mm": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "threshold": 0.5
+}

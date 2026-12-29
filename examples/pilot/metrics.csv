@@ -1,0 +1,6 @@
+method,n,mean_absolute_error_ml,mean_signed_error_ml,invalid_surface_n
+mask_roundtrip_control,24,0.0,0.0,0
+matched_dice_dilation,1,0.011999999999999997,0.011999999999999997,0
+matched_dice_erosion,1,0.008,-0.008,0
+native,24,0.000416666666666667,-8.333333333333341e-05,0
+resample_restore,24,0.00158333333333333,0.0002499999999999956,0
