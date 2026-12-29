@@ -5,6 +5,25 @@ All tasks below are open; this is the authoritative backlog. Work in dependency 
 
 Statuses: OPEN / IN PROGRESS / BLOCKED / DONE. P0 = foundation/MVP; P1 = core research; P2 = expansion conditional on evidence/access. All acceptance criteria are engineering/research targets, not clinical standards. Every experiment must have versioned configuration, data provenance, fixed splits, actual results, code commit, reproduced commands and limitations. Negative results count; fabricated values never count.
 
+## Active implementation cycle — 2026-12-29
+
+**Focus:** Q01, the first geometry/phantom benchmark. This is a six-week portfolio cycle across the three medical research repositories, with approximately 40 focused hours allocated here (weeks 1–2). Estimates assume 4 hours/day, 5 days/week; finish gates rather than claiming completion on a calendar. All task statuses remain OPEN until verified.
+
+| Working block | Existing tasks | Concrete output and acceptance check |
+|---|---|---|
+| 1 (6 h) | QMI-001 | Create installable `src/` package, pinned CPU dependencies, typed config, CLI, pytest/ruff CI and offline smoke fixture. Start with NumPy, SciPy and NiBabel; defer GPU dependencies until segmentation. |
+| 2 (8 h) | QMI-002 | Evidence table with at least 10 relevant original studies, spanning physical geometry/resampling, segmentation/measurement endpoints and digital/physical phantom validation. Verify original papers, official dataset terms and library definitions; record contradictory findings, novelty candidate and unresolved questions. Review measurement equations before coding them. |
+| 3 (10 h) | QMI-003,004 | Implement a validated affine-aware volume object, NIfTI loading and deterministic voxelized sphere/ellipsoid/cuboid fixtures; test identity, anisotropy, rotated/flipped axes, invalid geometry and rasterized versus continuous truth. |
+| 4 (10 h) | QMI-005,006 | Implement modality-appropriate resampling, transform provenance, physical centroid/volume and overlap/surface metrics. Assert exact voxel-count/determinant agreement on rasterized fixtures; treat continuous-shape discretization error separately. Add explicit empty-mask and invalid-unit policies; test world-coordinate restoration. |
+| 5 (6 h) | QMI-008 and QMI-007 audit/start | Run Q01 threshold/connected-component control on known phantom cases, compare native/resampled spacing, save CSV and plots with known truth, signed and absolute volume errors, test status and limitations. Audit MSD spleen access/grouping/label definitions; complete adapter only if time and access allow. |
+
+**First executable result:** one CPU command (proposed `qmi run q01 --profile toy`) regenerates a deterministic measurement table, plot and run manifest. Include at least isotropic and anisotropic configurations, an axis permutation/flip and at least one noise condition; compare rasterized ground truth and analytic geometry separately. Declare tolerances before the run using fixture resolution and discretization rationale, not clinical cutoffs. Record failures and invalid cases as rows, not silently drop them.
+
+**Gate to the following cycle:** QMI-001–006 and QMI-008 pass relevant CI and actual Q01 report is inspected. QMI-007 must be completed before CT training. Then prioritize QMI-009/010/011 (fixed case-level split, simple 2D and small-patch 3D baseline, matched physical measurements). No PET/MRI/UI work until this gate or a documented access blocker. If time is tight, complete geometry and phantom validation rather than rushing into a neural network.
+
+**Adversarial review:** overlapping segmentation scores do not establish measurement accuracy; test equal-Dice/different-volume error examples where feasible. Affine transforms, anisotropic resolution, interpolation and rasterization may confound an improvement; isolate them in the case matrix. A phantom-only result cannot support claims about clinical scans. Do not commit source medical images or claim access before verifying terms. If the experiment cannot distinguish a genuine method effect from preprocessing artifacts, revise Q01 design before expanding.
+
+
 ## P0 — physically correct measurement and segmentation
 | ID | Task | Depends | Definition of done |
 |---|---|---|---|
