@@ -35,7 +35,8 @@ def write_csv(path: Path, rows: list[dict]) -> None:
 
 
 def write_run(output: Path, config: dict, rows: list[dict], cases: list[dict],
-              input_hashes: dict, duration_seconds: float, limitations: list[str]) -> None:
+              input_hashes: dict, duration_seconds: float, limitations: list[str], *,
+              synthetic: bool = True) -> None:
     """Write a fresh run; refusing overwrite protects previous evidence."""
     output.mkdir(parents=True, exist_ok=False)
     write_csv(output / "metrics.csv", rows)
@@ -57,7 +58,7 @@ def write_run(output: Path, config: dict, rows: list[dict], cases: list[dict],
         except importlib.metadata.PackageNotFoundError:
             continue
     manifest = {
-        "status": "completed_synthetic_pilot",
+        "status": "completed_synthetic_pilot" if synthetic else "completed_local_research_pilot",
         "clinical_validation": False,
         "config": config,
         "config_sha256": stable_hash(config),

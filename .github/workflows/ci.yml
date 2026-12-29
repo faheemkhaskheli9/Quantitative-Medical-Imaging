@@ -13,7 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install -c requirements-lock.txt -e ".[dev]"
+      - run: python -m pip install -c requirements-lock.txt -e ".[dev,imaging]"
       - run: ruff check .
       - run: python -m unittest discover -s tests -v
       - run: qmi run q01 --profile toy --output runs/ci-smoke
+      - run: qmi run segment --profile toy --output runs/segment-smoke

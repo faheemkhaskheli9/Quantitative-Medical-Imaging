@@ -9,9 +9,16 @@ Statuses: OPEN / IN PROGRESS / BLOCKED / DONE. P0 = foundation/MVP; P1 = core re
 
 QMI-001, QMI-003–006 and QMI-008: IN PROGRESS (runnable geometry/phantom pilot, six tests, local wheel and installed CLI verified). QMI-002 and QMI-007 remain OPEN. NIfTI/DICOM adapters, full literature audit, independent metric validation, CT data/training, uncertainty and full Q01 methodology remain incomplete.
 
-**Actual verification:** `python -m unittest discover -s tests -v`, source compilation, offline wheel build, wheel installation without fetching dependencies, and installed CLI rerun with byte-identical aggregate metrics passed. The [example report](examples/pilot/run.json) records actual configuration/source/input hashes and limitations. Ruff was unavailable locally; CI workflow configured, hosted CI not yet verified. No clinical data used. 24 digital phantom configurations, 74 case/method rows, 5 aggregate rows. Exact matched-Dice fixtures have signed volume errors −0.008 and +0.012 mL, in the toy setting.
+**Actual verification:** `python -m unittest discover -s tests -v`, source compilation, offline wheel build, wheel installation without fetching dependencies, and installed CLI rerun with byte-identical aggregate metrics passed. The [example report](examples/pilot/run.json) records actual configuration/source/input hashes and limitations. Ruff was unavailable locally; v0.1.0 hosted CI subsequently completed successfully. No clinical data used. 24 digital phantom configurations, 74 case/method rows, 5 aggregate rows. Exact matched-Dice fixtures have signed volume errors −0.008 and +0.012 mL, in the toy setting.
 
 Next: finish incomplete foundation acceptance criteria and full method/rights review before expanding. Do not mark M0 complete from this smoke pilot.
+
+## Implementation status — phase 2 (v0.2.0)
+
+QMI-003 and QMI-007: IN PROGRESS with conservative NIfTI and classic CT adapters, verified manifest path/hash/group validation and local binary mask alignment; official MSD acquisition, label and grouping audit still pending. QMI-009–011: IN PROGRESS with independently trained 2-D/3-D classical context models, shared held-out synthetic volume experiment; not U-Nets and no CT results. QMI-002 remains OPEN. Q01 regression aggregate metrics match v0.1.0. Local source tests: 9 passed, 3 optional imaging integration tests skipped due missing NiBabel/pydicom; optional dependencies and the integration tests are configured in hosted CI. Wheel build passed. Real-data volume budget prevents loading all cases simultaneously.
+
+**Measured phase-2 evidence:** 2 metrics rows, 6 case/method rows; 3 held-out synthetic volumes, mean Dice 0.971/0.975 (2-D/3-D), mean absolute volume error 0.0370/0.0317 mL. See [metrics](examples/phase2/metrics.csv) and [provenance](examples/phase2/run.json). No clinical inference. Next: run optional-adapter CI, acquire authorized MSD data, perform full label/geometry/rights audit, and implement the planned U-Net baselines; assess more cases/seeds before comparing performance. Do not mark M0 or M1 complete. 
+
 
 ## Active implementation cycle — 2026-12-29
 

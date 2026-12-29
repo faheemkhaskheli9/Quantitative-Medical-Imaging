@@ -1,6 +1,6 @@
 # Quantitative Medical Imaging
 
-**Status:** Basic CPU implementation and synthetic Q01 pilot executed; CT, NIfTI/DICOM and clinical validation are pending.
+**Status:** Version 0.2.0: physical-space file adapters and classical 2-D/3-D context segmentation pilot added; real CT and U-Net comparisons remain pending.
 
 ## Quickstart: implemented synthetic pilot (v0.1.0)
 
@@ -16,7 +16,25 @@ qmi run q01 --profile toy --config configs/q01_toy.json --output runs/q01-toy
 
 The output directory must be new; choose another path for repeat runs. It contains a run manifest, case-level CSV and metric summary. See [measured synthetic example](examples/pilot/README.md), [metrics](examples/pilot/metrics.csv) and [provenance](examples/pilot/run.json). 24 digital phantom configurations, 74 case/method rows, 5 aggregate rows. Exact matched-Dice fixtures have signed volume errors −0.008 and +0.012 mL, in the toy setting.
 
-Local source tests, wheel build and installed CLI reproduction passed on Python 3.12; Ruff and hosted CI are configured but were not executed locally. Synthetic pilot only, not patient care or a claim of research novelty. The [backlog](BACKLOG.md) tracks incomplete scope.
+Local source tests, wheel build and installed CLI reproduction passed on Python 3.12; Ruff was unavailable locally; the v0.1.0 hosted CI completed successfully. Synthetic pilot only, not patient care or a claim of research novelty. The [backlog](BACKLOG.md) tracks incomplete scope.
+
+## Phase 2: geometry ingestion and learned segmentation
+
+```bash
+python -m pip install -c requirements-lock.txt -e ".[imaging]"
+qmi run segment --profile toy --output runs/segment-toy
+```
+
+The offline comparison trains independent 2-D and 3-D context logistic classifiers on entire synthetic volumes (9 train, 3 validation, 3 held-out test). Uses the same native grids, voxel intensity, physical-scale local mean/standard deviation and fixed decision threshold. **These are classical baselines, not U-Nets.** The [measured results](examples/phase2/metrics.csv) record three held-out phantoms per method: mean Dice 0.971 (2-D) and 0.975 (3-D), mean absolute volume error 0.0370 and 0.0317 mL respectively. This tiny synthetic comparison does not establish superiority or clinical accuracy.
+
+For authorized NIfTI pairs, adapt [the manifest template](configs/dataset_manifest.example.json), keep paths relative to the manifest directory, verify source/terms and file SHA256 digests, and use:
+```bash
+qmi run segment --manifest /path/to/manifest.json --output runs/local-segment
+```
+The loader rejects missing/unknown physical units, contradictory qform/sform, mismatched grids, mixed groups, cross-split duplicate image hashes, and unsupported irregular CT series. NIfTI geometry converts declared metres/microns to mm. The DICOM adapter `qmi.io.load_ct_series` supports only uncompressed classic CT with explicit HU, parallel regularly spaced slices and a single series/frame, applying rescale slope/intercept and converting DICOM LPS coordinates to RAS. Other DICOM forms are rejected. Pilot NIfTI volume loading is streamed by case with a 20-million-voxel input budget; crop larger volumes only under a documented physical protocol. Do not upload source scans or identifiers. This is not a clinical DICOM viewer.
+
+References: [NiBabel NIfTI documentation](https://nipy.org/nibabel/reference/nibabel.nifti1.html), [DICOM image plane specification](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_c.7.6.2.html), [pydicom rescaling](https://pydicom.github.io/pydicom/stable/reference/generated/pydicom.pixels.apply_rescale.html). Actual CT data rights, detailed prior-art method comparison, U-Net training, group-level uncertainty and external validation remain unresolved.
+
 
 ## Mission
 Build reproducible algorithms and evaluation pipelines that preserve and quantify physically and biologically meaningful information in medical images. Study the relationships between acquisition/reconstruction, preprocessing, segmentation, image-derived measurements and uncertainty. The objective is accurate scientific measurement with explicit units and error analysis, not diagnosis or automated treatment planning.

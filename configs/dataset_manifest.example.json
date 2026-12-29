@@ -1,0 +1,22 @@
+{
+  "source": "Replace with verified dataset source and version",
+  "license": "Replace with verified dataset terms",
+  "terms_confirmed": false,
+  "cases": [
+    {
+      "id": "case-train-001", "group": "subject-train-001", "split": "train",
+      "image": "data/image-train.nii.gz", "mask": "data/mask-train.nii.gz",
+      "image_sha256": "replace-with-file-sha256", "mask_sha256": "replace-with-file-sha256"
+    },
+    {
+      "id": "case-val-001", "group": "subject-val-001", "split": "validation",
+      "image": "data/image-val.nii.gz", "mask": "data/mask-val.nii.gz",
+      "image_sha256": "replace-with-file-sha256", "mask_sha256": "replace-with-file-sha256"
+    },
+    {
+      "id": "case-test-001", "group": "subject-test-001", "split": "test",
+      "image": "data/image-test.nii.gz", "mask": "data/mask-test.nii.gz",
+      "image_sha256": "replace-with-file-sha256", "mask_sha256": "replace-with-file-sha256"
+    }
+  ]
+}
