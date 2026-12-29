@@ -1,0 +1,64 @@
+# Quantitative Medical Imaging
+
+**Status:** Research plan and technical specifications; implementation, measurements and validation pending.
+
+## Mission
+Build reproducible algorithms and evaluation pipelines that preserve and quantify physically and biologically meaningful information in medical images. Study the relationships between acquisition/reconstruction, preprocessing, segmentation, image-derived measurements and uncertainty. The objective is accurate scientific measurement with explicit units and error analysis, not diagnosis or automated treatment planning.
+
+## Core research objectives
+1. Establish geometry-aware 2D/3D loading, normalization and preprocessing with traceable image metadata.
+2. Compare segmentation models and classical reference methods using both overlap/surface metrics and physical measurement error.
+3. Assess sensitivity of measurements to voxel spacing, resampling, noise, reconstruction parameters and segmentation uncertainty.
+4. Validate quantitative methods against computational and physical phantoms with known dimensions or activity when metadata permits.
+5. Compare reconstruction algorithms on appropriately acquired raw data or a documented synthetic forward model; quantify image fidelity and downstream measurement bias.
+6. Investigate reproducibility across scanners, acquisitions and sites, and report limitations.
+
+## Scope
+- V0: procedural geometric phantoms and one 3D CT segmentation target. Volume in mL, dimensions in mm, and image intensity in appropriate units.
+- V1: 2D-versus-3D segmentation, uncertainty propagation, robustness to image transformations.
+- V2: quantitative PET phantom analysis and harmonization, conditional on required calibration/activity metadata.
+- V3: MRI reconstruction using simulated k-space and authorized raw data; CT forward-model and reconstruction research as a separate experiment.
+- V4: radiomics repeatability, PET/SPECT methods where suitable data and expertise exist; clinical validation requires approved collaboration. Patient-specific dosimetry or medical recommendations are out of scope.
+
+## Research hypotheses (unverified)
+- H1: models with similar Dice scores can differ materially in volumetric bias and boundary errors.
+- H2: physical-space-aware preprocessing reduces resampling-related measurement variation compared with untracked voxel-space processing.
+- H3: uncertainty from model ensembles correlates with some measurement errors, but calibration must be measured.
+- H4: PET partial-volume and reconstruction effects alter measured sphere contrast and recovery; controlled phantom analysis can isolate part of the error.
+- H5: reconstruction metrics such as SSIM alone are insufficient to characterize downstream quantitative measurements.
+
+## Data sources and selection
+| Source | Research purpose | Conditions |
+|---|---|---|
+| Synthetic spheres, ellipsoids, shapes and digital phantoms | Known geometry, noise, ground truth, unit tests | Document discretization and analytic versus rasterized truth |
+| Medical Segmentation Decathlon Task09 Spleen | Primary 3D CT segmentation and volume experiment | Download through official source; use labeled training cases for grouped train/validation/test partitions |
+| MSD Task03 Liver, optional | More demanding organ/tumor segmentation | Independent experiment with separately specified labels/task metrics; do not merge label definitions |
+| TCIA QIN-PET-PHANTOM | Physical PET phantom measurement | Examine calibration, metadata, reconstruction IDs, phantom truth and license; no clinical cohort inference |
+| fastMRI, optional | Raw MRI k-space reconstruction | Access application, agreement and publication restrictions; start with synthetic k-space if unavailable |
+
+Store manifests and citation metadata, not restricted images or patient identifiers. Preserve original affine/orientation, spacing, intensity units and conversion provenance.
+
+## Methods
+- Ingestion: NIfTI and DICOM adapters; validate orientation, spacing, finite values and label/image alignment. CT rescale slope/intercept where required, never assume every pixel value is HU. PET ensure valid radiopharmaceutical, activity units, timing and normalization metadata before SUV analysis; otherwise report native units and missingness.
+- Preprocessing: physical-coordinate transforms, modality-specific intensity normalization, nearest-neighbor resampling for masks and interpolation for images; fit learned transforms on training only.
+- Segmentation: threshold/connected-components phantom control, slice-wise 2D U-Net, patch-based 3D U-Net; later compare a documented nnU-Net-style baseline. Keep comparisons within compute budget and use comparable splits.
+- Quantification: voxel-volume weighted volume, centroid in physical coordinates, dimensions, surface distance and ROI summary statistics. Record mask provenance, unit conversions and uncertainty.
+- Reconstruction: zero-filled FFT and simple iterative regularized baselines on simulated Cartesian k-space; optional learning-based U-Net/unrolled methods with data-consistency comparison. Do not treat MRI reconstructed magnitudes as quantitative physical concentrations.
+- PET: native activity/contrast measurements, recovery coefficients where true inputs are available, repeat processing across reconstructions, partial-volume error by phantom sphere size. No medical-dose calculation.
+
+## Planned architecture
+```
+manifest -> geometry-aware loading -> preprocessing + split
+ -> segmentation or reconstruction -> prediction + physical-space restoration
+ -> measurement + uncertainty -> phantom/held-out validation -> tables/report
+```
+Packages: `io`, `geometry`, `phantoms`, `preprocessing`, `segmentation`, `reconstruction`, `quantification`, `evaluation`, `reporting`. Candidate libraries: NumPy, SciPy, pandas, nibabel, pydicom, SimpleITK, PyTorch, MONAI and scikit-image; pin versions after compatibility checks. Keep CPU phantom tests and small patch training feasible on modest hardware; larger data experiments optional.
+
+## Deliverables and success criteria
+- Synthetic tests for known volumes, anisotropic spacing, orientation, empty/invalid masks and round-trip conversion.
+- A fixed patient/case split and baseline report on held-out labeled CT cases, with Dice, surface distances in mm, and volume error in physical units.
+- Per-case errors, uncertainty, visuals, failures, comparison of 2D and 3D methods, compute and preprocessing provenance.
+- A phantom measurement/reconstruction report where available metadata supports the metric; otherwise mark results unavailable.
+- Fully recorded config, seed, package environment, dataset version/checksums, test outputs and methodology; no quantified claims before execution.
+
+Read the [research protocol](RESEARCH_PROTOCOL.md) and [implementation backlog](BACKLOG.md). Research software only, not for patient care.
