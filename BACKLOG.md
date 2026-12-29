@@ -26,6 +26,37 @@ Statuses: OPEN / IN PROGRESS / BLOCKED / DONE. P0 = foundation/MVP; P1 = core re
 **Adversarial review:** overlapping segmentation scores do not establish measurement accuracy; test equal-Dice/different-volume error examples where feasible. Affine transforms, anisotropic resolution, interpolation and rasterization may confound an improvement; isolate them in the case matrix. A phantom-only result cannot support claims about clinical scans. Do not commit source medical images or claim access before verifying terms. If the experiment cannot distinguish a genuine method effect from preprocessing artifacts, revise Q01 design before expanding.
 
 
+## Implementation blueprint — first 90 days
+
+This expands the active cycle rather than creating a second backlog. The portfolio is sequenced so only one repository needs intensive work at a time: QMI weeks 1–2 and 7–8, XAI weeks 3–4 and 9–10, REL weeks 5–6 and 11–12. Budget is 20 h/week total (approximately 80 h per repo), not a promise that full research validation will finish. If a gate slips, finish it before expansion. Keep repositories independent; integration is not required for their first releases.
+
+### Phase A: geometry and digital phantom benchmark (weeks 1–2, QMI-001–008)
+| Checkpoint | Build and verify |
+|---|---|
+| A1 | Installable package and offline CI; `src/qmi/io.py`, `geometry.py`, `phantoms.py`, `preprocessing.py`, `quantification.py`, `evaluation.py`, `cli.py` (split modules if warranted). Add `pyproject.toml`, reproducible environment, `configs/q01_toy.yaml`, `tests/`, data/artifact ignore rules. |
+| A2 | Geometry fixtures with identity, rotation, reflection, anisotropic spacing and invalid affine/image-mask geometry; verify physical voxel volume with independent hand-calculable reference. Add binary-mask interpolation and coordinate restoration tests. |
+| A3 | Deterministic phantom case matrix: at least three shape families, two spacings (including anisotropic), two orientations, clean/noisy condition, paired local boundary perturbations. Separate continuous truth and rasterized truth. Benchmark classical threshold/connected-component baseline, correct physical measurement, intentionally naive voxel-space reference. Declare matrix and tolerances up front. |
+| A4 | Run Q01 with `qmi run q01 --profile toy`; save case-level CSV, aggregate report, plot of bias versus spacing, invalid case log, run manifest and test logs. Verify command from clean checkout; record actual runtime, memory and failures. Compare matched-overlap/different-bias examples without cherry-picking. |
+| A5 | Complete focused full-method review of the spacing metric study, SegQC and CURVAS; record closest-method comparison with scope, outcome and limitations. Audit MSD spleen terms, label definitions, case groups and download size (QMI-007); no external dataset is necessary for Q01. |
+
+**Release A gate:** Q01 synthetic results and tests inspected. QMI-007 needs completed manifest/official terms and leakage checks before any CT model training; do not mark M0 fully complete if task remains blocked.
+
+### Phase B: 3D CT volume comparison (weeks 7–8, QMI-007,009–011)
+| Checkpoint | Build and verify |
+|---|---|
+| B1 | Acquire authorized MSD spleen dataset, hash manifest, validate affine/labels and freeze train/validation/test by case. Record case counts; if access fails, remain in Q01 extension and mark CT study BLOCKED. |
+| B2 | Implement 2D U-Net and memory-limited patch 3D U-Net; shared splits and explicitly documented preprocessing, restore predictions to original physical coordinates; test patch/slice reconstruction. Use small batches and a compute budget, not an arbitrary accuracy promise. |
+| B3 | Evaluate Q02 on same held-out volumes: signed and absolute volume error (mL), relative error with zero-reference handling, Dice, HD95/surface distances in mm, runtime and resource limits. Paired case CIs when feasible; compare failure examples and inspect a simple established baseline only if no overlap/rights issue. |
+| B4 | Produce `configs/q02_pilot.yaml`, report, allowed aggregate plots, manifests and commands. Report actual seed count; do not claim complete comparison with only smoke training. Normalize no test outcomes or fit any choices on test data. |
+
+**Release B gate:** all required dependencies and real held-out Q02 outputs verified; otherwise leave M1 incomplete with specific blocker. After 90 days: QMI-012–013 (spacing/noise robustness + case-level measurement intervals), then separately QMI-014–018 only when PET/MRI data and physics assumptions are valid. Defer learned reconstruction, radiomics and clinical studies until those gates.
+
+### Engineering and evidence contract
+- CLI and proposed commands are plans, not currently executable. CI: `ruff check .`, `pytest -q`, plus an offline toy smoke. Pin actual dependency versions after installation; no patient images, checkpoints or private metadata in git.
+- Each `runs/<run_id>/` includes `run.json` (commit/config/data hashes, units, actual seeds, hardware, duration, status), `metrics.csv`, `cases.csv` (synthetic or permitted pseudonymous identifiers only), failure log and figures; commit only safe aggregate results and reproducibility instructions. Add `experiments/Q01.md` and `experiments/Q02.md` with protocol, prior-art comparison and results; no results until executed.
+- Stop if geometry/units fail, labels do not align, or held-out split is contaminated. A negative result is acceptable, an unverifiable claim is not. Prioritize CPU geometry/phantom software on 16 GB RAM/6 GB VRAM; measure actual memory before 3D training.
+
+
 ## P0 — physically correct measurement and segmentation
 | ID | Task | Depends | Definition of done |
 |---|---|---|---|
