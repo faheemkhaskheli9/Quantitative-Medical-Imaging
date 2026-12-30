@@ -96,3 +96,7 @@ Packages: `io`, `geometry`, `phantoms`, `preprocessing`, `segmentation`, `recons
 - Fully recorded config, seed, package environment, dataset version/checksums, test outputs and methodology; no quantified claims before execution.
 
 Read the [research protocol](RESEARCH_PROTOCOL.md) and [implementation backlog](BACKLOG.md). Research software only, not for patient care.
+
+### Fixed-data repeatability study
+
+Run `qmi run repeat --output runs/repeat` for three training seeds and fixed synthetic data. See [phase 3 plan](experiments/phase3.md) and [measured results](examples/phase3/README.md). Seed SD is descriptive, not a patient-level confidence interval.

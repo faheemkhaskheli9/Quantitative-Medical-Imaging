@@ -20,6 +20,12 @@ QMI-003 and QMI-007: IN PROGRESS with conservative NIfTI and classic CT adapters
 **Measured phase-2 evidence:** 2 metrics rows, 6 case/method rows; 3 held-out synthetic volumes, mean Dice 0.971/0.975 (2-D/3-D), mean absolute volume error 0.0370/0.0317 mL. See [metrics](examples/phase2/metrics.csv) and [provenance](examples/phase2/run.json). No clinical inference. Next: run optional-adapter CI, acquire authorized MSD data, perform full label/geometry/rights audit, and implement the planned U-Net baselines; assess more cases/seeds before comparing performance. Do not mark M0 or M1 complete. 
 
 
+## Implementation status — phase 3 (2026-12-29)
+
+QMI-009–011: IN PROGRESS. Three fixed-data training-seed repetitions implemented and executed. Fixed input hashes verified; condition-matched contrasts, per-seed metrics, descriptive mean/sample SD/range/valid counts, child manifests and regression tests available. [Plan and adversarial review](experiments/phase3.md); [actual results](examples/phase3/README.md). 6 seed-level and 9 descriptive/contrast metric rows on three held-out volumes. 3D minus 2D mean Dice +0.00419 (SD 0.00101); mean absolute volume error difference −0.00544 mL. Classical models only; limited fixed phantom sample.
+
+Local tests: 11 passed, 3 optional imaging tests skipped. Hosted CI repeat smoke configured; remote status pending. Next: validate optional imaging adapters in CI; audit/access official MSD spleen data, then implement memory-bounded 2D and 3D U-Net baselines. M0/M1 remain incomplete.
+
 ## Active implementation cycle — 2026-12-29
 
 **Focus:** Q01, the first geometry/phantom benchmark. This is a six-week portfolio cycle across the three medical research repositories, with approximately 40 focused hours allocated here (weeks 1–2). Estimates assume 4 hours/day, 5 days/week; finish gates rather than claiming completion on a calendar. Task statuses are tracked below; no experiment is complete until verified.

@@ -3,18 +3,36 @@ import json
 from pathlib import Path
 
 from .experiment import DEFAULT_CONFIG, run
+from .repeated import run_repeated
 from .segment_experiment import run_segment
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Quantitative imaging synthetic pilot")
     parser.add_argument("command", choices=["run"])
-    parser.add_argument("experiment", choices=["q01", "segment"])
+    parser.add_argument("experiment", choices=["q01", "segment", "repeat"])
     parser.add_argument("--profile", choices=["toy"], default="toy")
     parser.add_argument("--config", type=Path)
     parser.add_argument("--output", type=Path, default=Path("runs/q01-toy"))
     parser.add_argument("--manifest", type=Path, help="Authorized local NIfTI manifest for segment")
+    parser.add_argument("--seeds", nargs="+", type=int)
+    parser.add_argument("--data-seed", type=int)
     args = parser.parse_args(argv)
+    if args.experiment == "repeat":
+        if args.config or args.manifest:
+            parser.error("repeat is restricted to the synthetic benchmark")
+        run_repeated(
+            args.output, run_segment, seeds=args.seeds or (17, 18, 19),
+            data_seed=17 if args.data_seed is None else args.data_seed,
+            group_keys=('mode',),
+            metric_keys=('mean_dice', 'mean_absolute_error_ml', 'mean_signed_error_ml'),
+            comparator=(0, '2d'),
+        )
+        print(f"Repeatability artifacts: {args.output}")
+        return
+    if args.seeds is not None or args.data_seed is not None:
+        parser.error("seed overrides are only for repeat")
+
     if args.experiment == "segment":
         if args.config:
             parser.error("segment does not accept a q01 config")

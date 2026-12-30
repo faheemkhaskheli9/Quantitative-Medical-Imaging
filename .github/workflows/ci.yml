@@ -18,3 +18,4 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: qmi run q01 --profile toy --output runs/ci-smoke
       - run: qmi run segment --profile toy --output runs/segment-smoke
+      - run: qmi run repeat --seeds 17 18 --output runs/repeat-smoke

@@ -23,8 +23,9 @@ def synthetic_pairs(seed):
     return pairs
 
 
-def run_segment(output, manifest_path=None, seed=17):
+def run_segment(output, manifest_path=None, seed=17, *, data_seed=None):
     start = perf_counter()
+    data_seed = seed if data_seed is None else data_seed
     if manifest_path:
         manifest, entries = read_manifest(manifest_path)
         source = manifest["source"]
@@ -34,14 +35,14 @@ def run_segment(output, manifest_path=None, seed=17):
                 if role is None or entry[1] == role:
                     yield i, load_pair(entry)
     else:
-        toy = synthetic_pairs(seed)
+        toy = synthetic_pairs(data_seed)
         source = "synthetic_phantoms"
 
         def pairs(role=None):
             for i, entry in enumerate(toy):
                 if role is None or entry[1] == role:
                     yield i, entry
-    config = {"experiment": "q02_context_pilot", "source": source, "seed": seed,
+    config = {"experiment": "q02_context_pilot", "source": source, "seed": seed, "data_seed": data_seed,
               "threshold": .5, "modes": ["2d", "3d"],
               "manifest_sha256": file_sha256(manifest_path) if manifest_path else None}
     rows, cases = [], []
