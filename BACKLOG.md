@@ -26,6 +26,10 @@ QMI-009–011: IN PROGRESS. Three fixed-data training-seed repetitions implement
 
 Local tests: 11 passed, 3 optional imaging tests skipped. Hosted CI repeat smoke configured; remote status pending. Next: validate optional imaging adapters in CI; audit/access official MSD spleen data, then implement memory-bounded 2D and 3D U-Net baselines. M0/M1 remain incomplete.
 
+## Implementation status — phase 4 acquisition (2026-12-30)
+
+QMI-007: IN PROGRESS. Pinned public dataset acquisition, checksum gate, local verification/import and offline fixture tests implemented. [Plan, sources, commands and limitations](experiments/phase4.md). Tests: 14 passed, 3 optional skipped. Real downloads/training not completed; patient-level grouping and clinical validation remain open. Next: acquire verified real files and execute held-out baseline, then advance model/benchmark methods after inspection.
+
 ## Active implementation cycle — 2026-12-29
 
 **Focus:** Q01, the first geometry/phantom benchmark. This is a six-week portfolio cycle across the three medical research repositories, with approximately 40 focused hours allocated here (weeks 1–2). Estimates assume 4 hours/day, 5 days/week; finish gates rather than claiming completion on a calendar. Task statuses are tracked below; no experiment is complete until verified.
