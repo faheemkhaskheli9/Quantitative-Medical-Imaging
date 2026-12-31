@@ -60,8 +60,9 @@ def summarize(runs, group_keys, metric_keys, comparator=None):
 
 
 def run_repeated(output, runner, *, seeds=DEFAULT_SEEDS, data_seed=41,
-                 group_keys, metric_keys, comparator=None):
-    """Run on synthetic data only; preserve all child reports and exact input hashes."""
+                 group_keys, metric_keys, comparator=None,
+                 synthetic=True, runner_kwargs=None):
+    """Run fixed-data repeatability across seeds; preserve child reports and exact input hashes."""
     seeds = tuple(seeds)
     if len(seeds) < 2 or len(set(seeds)) != len(seeds):
         raise ValueError("at least two distinct training seeds required")
@@ -70,9 +71,10 @@ def run_repeated(output, runner, *, seeds=DEFAULT_SEEDS, data_seed=41,
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     runs, manifest_hashes, fixed_hashes = {}, {}, None
+    extra = dict(runner_kwargs or {})
     for seed in seeds:
         child = output / f"seed-{seed}"
-        runs[seed] = runner(child, seed=seed, data_seed=data_seed)
+        runs[seed] = runner(child, seed=seed, data_seed=data_seed, **extra)
         raw = (child / "run.json").read_bytes()
         manifest = json.loads(raw)
         hashes = manifest["input_hashes"]
@@ -86,14 +88,21 @@ def run_repeated(output, runner, *, seeds=DEFAULT_SEEDS, data_seed=41,
         {"training_seed": seed, **row} for seed, rows in runs.items() for row in rows
     ])
     write_csv(output / "summary.csv", summary)
+    limitations = (
+        ["Fixed synthetic cases across seeds; SD is not a population CI.",
+         "Contrasts are condition-matched within each seed.",
+         "No clinical dataset or external validation."]
+        if synthetic else
+        ["Fixed local cases across training seeds; SD is not a population CI.",
+         "Contrasts are condition-matched within each seed.",
+         "Local dataset repeatability pilot; patient grouping unverified and not clinical validation."]
+    )
     (output / "repeat.json").write_text(json.dumps({
-        "status": "completed_synthetic_repeatability_pilot",
+        "status": "completed_synthetic_repeatability_pilot" if synthetic else "completed_local_repeatability_pilot",
         "clinical_validation": False, "training_seeds": seeds, "data_seed": data_seed,
         "input_hashes": fixed_hashes, "child_manifest_sha256": manifest_hashes,
         "group_keys": group_keys, "metric_keys": metric_keys, "comparator": comparator,
         "summary_rows": len(summary),
-        "limitations": ["Fixed synthetic cases across seeds; SD is not a population CI.",
-                        "Contrasts are condition-matched within each seed.",
-                        "No clinical dataset or external validation."],
+        "limitations": limitations,
     }, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     return summary
