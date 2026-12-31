@@ -46,3 +46,44 @@ class RepeatabilityTest(unittest.TestCase):
 
             with self.assertRaisesRegex(ValueError, "input hashes changed"):
                 run_repeated(Path(tmp) / "changed", changed, seeds=(1, 2), **kwargs)
+
+    def test_local_manifest_repeat_cli(self):
+        import importlib.util
+
+        if importlib.util.find_spec("nibabel") is None:
+            self.skipTest("nibabel optional extra unavailable")
+        import nibabel as nib
+        import numpy as np
+
+        from qmi.cli import main
+        from qmi.datasets import file_sha256
+        from qmi.phantoms import phantom
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entries = []
+            for i, role in enumerate(("train", "validation", "test")):
+                im, mask, _ = phantom("sphere", (16, 16, 16), (1, 1, 1),
+                                      "identity", (3, 3, 3), .1, i)
+                paths = [root / f"image{i}.nii.gz", root / f"mask{i}.nii.gz"]
+                for vol, path in zip((im, mask), paths):
+                    nifti = nib.Nifti1Image(vol.data.astype(np.float32), vol.affine)
+                    nifti.header.set_xyzt_units("mm")
+                    nib.save(nifti, path)
+                entries.append({"id": str(i), "group": str(i), "split": role,
+                                "image": paths[0].name, "mask": paths[1].name,
+                                "image_sha256": file_sha256(paths[0]),
+                                "mask_sha256": file_sha256(paths[1])})
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({"source": "synthetic NIfTI fixture",
+                "license": "synthetic", "terms_confirmed": True, "cases": entries}))
+            out = root / "local-repeat"
+            main(["run", "repeat", "--manifest", str(manifest),
+                  "--seeds", "17", "18", "--output", str(out)])
+            meta = json.loads((out / "repeat.json").read_text())
+            self.assertEqual(meta["status"], "completed_local_repeatability_pilot")
+            self.assertEqual(meta["training_seeds"], [17, 18])
+            self.assertFalse(meta["clinical_validation"])
+            self.assertTrue((out / "summary.csv").exists())
+            self.assertTrue((out / "seed_metrics.csv").exists())
+

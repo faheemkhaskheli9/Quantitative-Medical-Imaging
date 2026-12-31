@@ -19,14 +19,16 @@ def main(argv=None):
     parser.add_argument("--data-seed", type=int)
     args = parser.parse_args(argv)
     if args.experiment == "repeat":
-        if args.config or args.manifest:
-            parser.error("repeat is restricted to the synthetic benchmark")
+        if args.config:
+            parser.error("repeat does not accept a q01 config")
+        extra = {"manifest_path": args.manifest} if args.manifest else None
         run_repeated(
             args.output, run_segment, seeds=args.seeds or (17, 18, 19),
             data_seed=17 if args.data_seed is None else args.data_seed,
             group_keys=('mode',),
             metric_keys=('mean_dice', 'mean_absolute_error_ml', 'mean_signed_error_ml'),
             comparator=(0, '2d'),
+            synthetic=not bool(args.manifest), runner_kwargs=extra,
         )
         print(f"Repeatability artifacts: {args.output}")
         return
