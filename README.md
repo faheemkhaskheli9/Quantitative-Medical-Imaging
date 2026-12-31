@@ -104,3 +104,8 @@ Run `qmi run repeat --output runs/repeat` for three training seeds and fixed syn
 ### Public dataset acquisition
 
 See [Phase 4 dataset workflow](experiments/phase4.md) for official sources, checksums, commands and limitations.
+
+### Spacing/noise sensitivity (Q03) and ensemble uncertainty (Q04)
+
+Run `qmi run q03 --output runs/q03-toy` for physical spacing and noise perturbation sensitivity (with native-grid mask restoration), and `qmi run q04 --output runs/q04-toy` for bagged ensemble volumetric uncertainty reporting voxel calibration and case-level interval coverage separately. Both accept `--manifest /path/to/manifest.json`. See [Phase 5 plan and measured results](experiments/phase5_q03_q04.md).
+

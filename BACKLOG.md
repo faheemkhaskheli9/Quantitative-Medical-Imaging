@@ -30,6 +30,10 @@ Local tests: 11 passed, 3 optional imaging tests skipped. Hosted CI repeat smoke
 
 QMI-007: IN PROGRESS. Pinned public dataset acquisition, checksum gate, local verification/import and offline fixture tests implemented. [Plan, sources, commands and limitations](experiments/phase4.md). Tests: 14 passed, 3 optional skipped. Real downloads/training not completed; patient-level grouping and clinical validation remain open. Next: acquire verified real files and execute held-out baseline, then advance model/benchmark methods after inspection.
 
+## Implementation status — phase 5 Q03 robustness & Q04 uncertainty (2026-12-31)
+
+QMI-012 and QMI-013: IN PROGRESS. Implemented `robustness.py` (`qmi run q03`: physical-spacing resampling with native-grid mask restoration and additive Gaussian noise sensitivity) and `uncertainty.py` (`qmi run q04`: 5-member bagged ensemble reporting voxel-level Brier/ECE/entropy separately from case-level volume range/PI95 coverage and Spearman SD-vs-error correlation), both supporting synthetic phantoms and `--manifest`. Tests: 21 passed (including optional NiBabel/pydicom integration tests); ruff clean. [Plan, commands and measured synthetic results](experiments/phase5_q03_q04.md). In Q04, voxel ECE is low (`0.0044–0.0053`) and Spearman correlation with absolute volume error is high (`+0.842` 2-D, `+0.930` 3-D), yet case-level 95% volume prediction intervals severely under-cover (`0.00` 2-D, `0.17` 3-D) due to shared volumetric bias. Real MSD CT execution, U-Nets (QMI-009–011), QMI-002, and PET/MRI remain OPEN.
+
 ## Active implementation cycle — 2026-12-29
 
 **Focus:** Q01, the first geometry/phantom benchmark. This is a six-week portfolio cycle across the three medical research repositories, with approximately 40 focused hours allocated here (weeks 1–2). Estimates assume 4 hours/day, 5 days/week; finish gates rather than claiming completion on a calendar. Task statuses are tracked below; no experiment is complete until verified.

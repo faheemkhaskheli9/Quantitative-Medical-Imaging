@@ -43,6 +43,11 @@ def fit_context(train_pairs, mode, seed=17, max_per_class=1500):
     )
 
 
-def predict_context(model, volume, mode, threshold=.5):
+def predict_context_probs(model, volume, mode):
     probs = model.predict_proba(features(volume, mode).reshape(-1, 3))[:, 1]
-    return Volume((probs.reshape(volume.data.shape) >= threshold), volume.affine)
+    return Volume(probs.reshape(volume.data.shape), volume.affine)
+
+
+def predict_context(model, volume, mode, threshold=.5):
+    probs = predict_context_probs(model, volume, mode)
+    return Volume(probs.data >= threshold, volume.affine)
