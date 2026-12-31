@@ -4,20 +4,35 @@ from pathlib import Path
 
 from .experiment import DEFAULT_CONFIG, run
 from .repeated import run_repeated
+from .robustness import run_q03
 from .segment_experiment import run_segment
+from .uncertainty import run_q04
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Quantitative imaging synthetic pilot")
     parser.add_argument("command", choices=["run"])
-    parser.add_argument("experiment", choices=["q01", "segment", "repeat"])
+    parser.add_argument("experiment", choices=["q01", "segment", "repeat", "q03", "q04"])
     parser.add_argument("--profile", choices=["toy"], default="toy")
     parser.add_argument("--config", type=Path)
     parser.add_argument("--output", type=Path, default=Path("runs/q01-toy"))
-    parser.add_argument("--manifest", type=Path, help="Authorized local NIfTI manifest for segment")
+    parser.add_argument("--manifest", type=Path, help="Authorized local NIfTI manifest for segment/repeat/q03/q04")
+    parser.add_argument("--ensemble-size", type=int, default=5)
     parser.add_argument("--seeds", nargs="+", type=int)
     parser.add_argument("--data-seed", type=int)
     args = parser.parse_args(argv)
+    if args.experiment == "q03":
+        if args.config or args.seeds is not None:
+            parser.error("q03 does not accept --config or --seeds")
+        run_q03(args.output, args.manifest, data_seed=args.data_seed)
+        print(f"Q03 robustness artifacts: {args.output}")
+        return
+    if args.experiment == "q04":
+        if args.config or args.seeds is not None:
+            parser.error("q04 does not accept --config or --seeds")
+        run_q04(args.output, args.manifest, data_seed=args.data_seed, ensemble_size=args.ensemble_size)
+        print(f"Q04 uncertainty artifacts: {args.output}")
+        return
     if args.experiment == "repeat":
         if args.config:
             parser.error("repeat does not accept a q01 config")
@@ -33,7 +48,7 @@ def main(argv=None):
         print(f"Repeatability artifacts: {args.output}")
         return
     if args.seeds is not None or args.data_seed is not None:
-        parser.error("seed overrides are only for repeat")
+        parser.error("seed overrides are only for repeat/q03/q04")
 
     if args.experiment == "segment":
         if args.config:
@@ -42,7 +57,7 @@ def main(argv=None):
         print(f"Segmentation artifacts: {args.output}")
         return
     if args.manifest:
-        parser.error("manifest is only for segment")
+        parser.error("manifest is only for segment/repeat/q03/q04")
     config = json.loads(args.config.read_text()) if args.config else DEFAULT_CONFIG
     run(args.output, config)
     print(f"Q01 synthetic artifacts: {args.output}")
