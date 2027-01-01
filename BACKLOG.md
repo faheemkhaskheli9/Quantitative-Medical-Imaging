@@ -36,7 +36,7 @@ QMI-012 and QMI-013: IN PROGRESS. Implemented `robustness.py` (`qmi run q03`: ph
 
 ## Implementation status — phase 6 Q06 MRI reconstruction baselines (2026-12-31)
 
-QMI-016 and QMI-017: IN PROGRESS. Implemented `reconstruction.py` (`fft2c`/`ifft2c` unitary Cartesian operators, deterministic undersampling masks, complex k-space noise, `zero_filled` vs. `tv_dc_moderate` and `tv_soft_strong` baselines, SSIM/NMSE/DC/ROI metrics) and `qmi run q06`. Tests: 24 passed; ruff clean. [Plan, commands and measured synthetic results](experiments/phase6_q06_mri.md). Supports H5: at `R=4, σ=0`, `tv_dc_moderate` reaches `roi_dice=0.997` yet underestimates focal lesion intensity by `11.5%`, while adding `σ=0.02` noise at `R=2` drops global SSIM (`0.7968 → 0.5165`) while lesion ROI Dice stays `1.000`. Real MSD CT execution, U-Nets (QMI-009–011), PET (QMI-014–015), fastMRI (QMI-019–020), and QMI-002 remain OPEN.
+QMI-016, QMI-017, and QMI-018: IN PROGRESS. Implemented `reconstruction.py` (`fft2c`/`ifft2c` unitary Cartesian operators, deterministic undersampling masks, complex k-space noise, `zero_filled` vs. `tv_dc_moderate` and `tv_soft_strong` baselines, SSIM/NMSE/DC/ROI metrics), `qmi run q06`, and `BENCHMARK_CARD.md` (QMI-018). Tests: 24 passed; ruff clean. [Plan, commands and measured synthetic results](experiments/phase6_q06_mri.md). Supports H5: at `R=4, σ=0`, `tv_dc_moderate` reaches `roi_dice=0.997` yet underestimates focal lesion intensity by `11.5%`, while adding `σ=0.02` noise at `R=2` drops global SSIM (`0.7968 → 0.5165`) while lesion ROI Dice stays `1.000`. Real MSD CT execution, U-Nets (QMI-009–011), PET (QMI-014–015), fastMRI (QMI-019–020), and QMI-002 remain OPEN.
 
 ## Active implementation cycle — 2026-12-29
 

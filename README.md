@@ -111,6 +111,7 @@ Run `qmi run q03 --output runs/q03-toy` for physical spacing and noise perturbat
 
 ### Synthetic MRI reconstruction baselines (Q06)
 
-Run `qmi run q06 --output runs/q06-toy` for centered unitary Cartesian k-space forward/inverse operators and zero-filled FFT vs. TV-regularized reconstruction baselines reporting NMSE, SSIM, k-space data consistency, and focal-lesion ROI bias separately. See [Phase 6 plan and measured results](experiments/phase6_q06_mri.md). Reconstructed magnitudes are arbitrary intensity units, not physical concentrations.
+Run `qmi run q06 --output runs/q06-toy` for centered unitary Cartesian k-space forward/inverse operators and zero-filled FFT vs. TV-regularized reconstruction baselines reporting NMSE, SSIM, k-space data consistency, and focal-lesion ROI bias separately. See [Phase 6 plan and measured results](experiments/phase6_q06_mri.md) and [BENCHMARK_CARD.md](BENCHMARK_CARD.md). Reconstructed magnitudes are arbitrary intensity units, not physical concentrations.
+
 
 
