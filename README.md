@@ -117,6 +117,13 @@ Run `qmi run q06 --output runs/q06-toy` for centered unitary Cartesian k-space f
 
 `qmi run q04` now calibrates split-conformal volumetric intervals (`conformal_abs`, `conformal_bc`, `conformal_adaptive`) strictly on the validation split alongside raw ensemble intervals. Run `qmi run q05 --output runs/q05-pet` for synthetic NEMA-like PET sphere partial-volume recovery across paired PSF reconstructions. See [Phase 7 plan and measured results](experiments/phase7_conformal_pet.md).
 
+### Offline research viewer
+
+Generate a self-contained HTML viewer from completed runs:
+```bash
+qmi view --runs runs/q04-conformal runs/q05-pet runs/q06-toy --output runs/viewer.html
+```
+
 ## License
 
 [MIT](LICENSE)
