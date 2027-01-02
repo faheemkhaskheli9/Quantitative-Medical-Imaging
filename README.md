@@ -1,6 +1,6 @@
 # Quantitative Medical Imaging
 
-**Status:** Version 0.7.0: physical-space file adapters, PET DICOM metadata & SUVbw precondition auditor (`QMI-014`), classical and optional `[torch]` 2-D/3-D U-Net segmentation, spacing/noise sensitivity (`Q03`), ensemble and split-conformal volumetric uncertainty (`Q04`), synthetic PET partial-volume recovery (`Q05`), synthetic MRI k-space reconstruction (`Q06`) & learned-vs-DC hallucination audit (`Q07`), radiomics repeatability (`QMI-021`), prior-art contrast (`QMI-002`), and offline viewer implemented; real CT and external clinical validation remain pending.
+**Status:** Version 0.8.0: physical-space file adapters, PET DICOM metadata & SUVbw precondition auditor (`QMI-014`), classical and optional `[torch]` 2-D/3-D U-Net segmentation, spacing/noise sensitivity (`Q03`), ensemble and split-conformal volumetric uncertainty (`Q04`), synthetic PET partial-volume recovery (`Q05`), synthetic MRI k-space reconstruction (`Q06`) & learned-vs-DC hallucination audit (`Q07`), radiomics repeatability (`QMI-021`) & multi-scanner ComBat harmonization/leakage audit (`Q08`), prior-art contrast (`QMI-002`), and offline viewer implemented; real CT and external clinical validation remain pending.
 
 ## Quickstart: implemented synthetic pilot (v0.1.0)
 

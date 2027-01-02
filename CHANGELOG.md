@@ -3,6 +3,11 @@
 All notable changes to `quantitative-medical-imaging` are documented in this file.
 This repository is research software only and is not validated for clinical care.
 
+## [0.8.0] - 2027-01-02
+
+### Added
+- `Q08` multi-scanner radiomics harmonization and train/test leakage audit (`qmi run q08`, `src/qmi/harmonization.py`) comparing `unharmonized`, `train_only_zscore`, empirical-Bayes `train_only_combat` (`ComBatHarmonizer`), and intentionally leaky `leaky_full_cohort_combat` (negative control) across 3 simulated scanners (#18).
+
 ## [0.7.0] - 2027-01-02
 
 ### Added
