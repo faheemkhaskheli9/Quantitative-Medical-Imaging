@@ -21,4 +21,5 @@ jobs:
       - run: qmi run repeat --seeds 17 18 --output runs/repeat-smoke
       - run: qmi run q03 --output runs/q03-smoke
       - run: qmi run q04 --ensemble-size 3 --output runs/q04-smoke
+      - run: qmi run q05 --output runs/q05-smoke
       - run: qmi run q06 --output runs/q06-smoke

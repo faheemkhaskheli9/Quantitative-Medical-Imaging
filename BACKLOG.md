@@ -38,6 +38,10 @@ QMI-012 and QMI-013: IN PROGRESS. Implemented `robustness.py` (`qmi run q03`: ph
 
 QMI-016, QMI-017, and QMI-018: IN PROGRESS. Implemented `reconstruction.py` (`fft2c`/`ifft2c` unitary Cartesian operators, deterministic undersampling masks, complex k-space noise, `zero_filled` vs. `tv_dc_moderate` and `tv_soft_strong` baselines, SSIM/NMSE/DC/ROI metrics), `qmi run q06`, and `BENCHMARK_CARD.md` (QMI-018). Tests: 24 passed; ruff clean. [Plan, commands and measured synthetic results](experiments/phase6_q06_mri.md). Supports H5: at `R=4, σ=0`, `tv_dc_moderate` reaches `roi_dice=0.997` yet underestimates focal lesion intensity by `11.5%`, while adding `σ=0.02` noise at `R=2` drops global SSIM (`0.7968 → 0.5165`) while lesion ROI Dice stays `1.000`. Real MSD CT execution, U-Nets (QMI-009–011), PET (QMI-014–015), fastMRI (QMI-019–020), and QMI-002 remain OPEN.
 
+## Implementation status — phase 7 conformal Q04 & synthetic PET Q05 (2027-01-02)
+
+QMI-013 (conformalized intervals) and QMI-015 (synthetic Q05): IN PROGRESS. Upgraded `uncertainty.py` (`qmi run q04`) with validation-calibrated split-conformal volumetric intervals (`conformal_abs`, `conformal_bc`, `conformal_adaptive`), fixing raw PI95 under-coverage (`0.17–0.25 → 0.83–1.00`, with `conformal_bc` 35–39% narrower than `conformal_abs`). Implemented `pet.py` (`qmi run q05`: NEMA-like 10–37 mm spheres under paired 4.5 mm vs. 7.5 mm FWHM PSF reconstructions, computing recovery coefficients only when reference activity is supplied). Tests: 27 passed; ruff clean. [Plan and measured results](experiments/phase7_conformal_pet.md). Real MSD CT / QIN-PET-PHANTOM / fastMRI acquisitions, U-Nets, and QMI-002 remain OPEN.
+
 ## Active implementation cycle — 2026-12-29
 
 **Focus:** Q01, the first geometry/phantom benchmark. This is a six-week portfolio cycle across the three medical research repositories, with approximately 40 focused hours allocated here (weeks 1–2). Estimates assume 4 hours/day, 5 days/week; finish gates rather than claiming completion on a calendar. Task statuses are tracked below; no experiment is complete until verified.
