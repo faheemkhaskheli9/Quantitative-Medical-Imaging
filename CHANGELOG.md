@@ -3,6 +3,11 @@
 All notable changes to `quantitative-medical-imaging` are documented in this file.
 This repository is research software only and is not validated for clinical care.
 
+## [0.5.0] - 2027-01-02
+
+### Added
+- `QMI-014` PET DICOM metadata, unit-safety, and SUVbw precondition auditor (`src/qmi/pet_dicom.py`: `audit_pet_headers`, `load_pet_series` with LPS → RAS conversion and strict flagging of unsupported SUV preconditions) (#12).
+
 ## [0.4.0] - 2027-01-02
 
 ### Added
