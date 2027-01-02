@@ -24,3 +24,9 @@ jobs:
       - run: qmi run q05 --output runs/q05-smoke
       - run: qmi run q06 --output runs/q06-smoke
       - run: qmi view --runs runs/q04-smoke runs/q05-smoke runs/q06-smoke --output runs/viewer.html
+      - name: Build wheel and verify installed CLI
+        run: |
+          python -m pip wheel --no-deps -w dist .
+          python -m pip install --no-deps --force-reinstall dist/*.whl
+          qmi --help
+          python -c "import importlib.metadata, qmi; assert 'site-packages' in qmi.__file__; assert qmi.__version__ == importlib.metadata.version('quantitative-medical-imaging')"

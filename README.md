@@ -1,6 +1,6 @@
 # Quantitative Medical Imaging
 
-**Status:** Version 0.2.0: physical-space file adapters and classical 2-D/3-D context segmentation pilot added; real CT and U-Net comparisons remain pending.
+**Status:** Version 0.3.0: physical-space file adapters, 2-D/3-D context segmentation, spacing/noise sensitivity (`Q03`), ensemble and split-conformal volumetric uncertainty (`Q04`), synthetic PET partial-volume recovery (`Q05`), synthetic MRI k-space reconstruction (`Q06`), and offline viewer pilots implemented; real CT and U-Net comparisons remain pending.
 
 ## Quickstart: implemented synthetic pilot (v0.1.0)
 

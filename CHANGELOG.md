@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to `quantitative-medical-imaging` are documented in this file.
+This repository is research software only and is not validated for clinical care.
+
+## [0.3.0] - 2027-01-02
+
+### Added
+- Zero-dependency offline HTML research viewer (`qmi view`) with non-clinical / not-a-DICOM-viewer banner, provenance, limitations, physical-unit tables, and failure/uncovered/high-error filtering (#7).
+- Validation-calibrated split-conformal volumetric intervals (`conformal_abs`, `conformal_bc`, `conformal_adaptive`) in `Q04` and synthetic PET partial-volume recovery benchmark (`qmi run q05`) (#6).
+- `Q06` synthetic MRI Cartesian k-space operators and reconstruction baselines (`qmi run q06`, `QMI-016`–`017`) (#3).
+- `Q03` spacing/noise sensitivity (`qmi run q03`, `QMI-012`) and `Q04` bagged ensemble volumetric uncertainty & voxel calibration (`qmi run q04`, `QMI-013`) (#2).
+- `BENCHMARK_CARD.md` (`QMI-018`) summarizing benchmark suite, failure modes, and limitations (#4).
+- Verified local `--manifest` support in `qmi run repeat` (#1).
+- MIT License (#5).
+- Wheel build and installed-CLI verification step in GitHub Actions CI.
+
+## [0.2.0] - 2026-04-01
+
+### Added
+- Pinned public dataset acquisition and SHA-256 verification (`qmi data acquire` / `verify`).
+- Fixed-data multi-seed repeatability evaluation (`qmi run repeat`).
+- Physical-space NIfTI/DICOM ingestion and 2-D versus 3-D context segmentation pilot (`qmi run segment`).
+
+## [0.1.0] - 2026-03-01
+
+### Added
+- Initial geometry-aware synthetic quantitative imaging pilot (`qmi run q01`).
+- Research governance documents (`RESEARCH_PLAN.md`, `LITERATURE_REVIEW.md`, `IMPLEMENTATION_BLUEPRINT.md`, `BACKLOG.md`).
