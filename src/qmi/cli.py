@@ -4,6 +4,7 @@ from pathlib import Path
 
 from .experiment import DEFAULT_CONFIG, run
 from .pet import run_q05
+from .q07_reconstruction import run_q07
 from .radiomics import run_radiomics
 from .reconstruction import run_q06
 from .repeated import run_repeated
@@ -16,7 +17,7 @@ from .viewer import render_viewer
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Quantitative imaging synthetic pilot")
     parser.add_argument("command", choices=["run", "view"])
-    parser.add_argument("experiment", nargs="?", choices=["q01", "segment", "repeat", "q03", "q04", "q05", "q06", "radiomics"])
+    parser.add_argument("experiment", nargs="?", choices=["q01", "segment", "repeat", "q03", "q04", "q05", "q06", "q07", "radiomics"])
     parser.add_argument("--profile", choices=["toy"], default="toy")
     parser.add_argument("--config", type=Path)
     parser.add_argument("--output", type=Path, default=Path("runs/q01-toy"))
@@ -38,9 +39,15 @@ def main(argv=None):
     if args.runs:
         parser.error("--runs is only for view")
     if args.experiment is None:
-        parser.error("run requires an experiment (q01, segment, repeat, q03, q04, q05, q06, radiomics)")
+        parser.error("run requires an experiment (q01, segment, repeat, q03, q04, q05, q06, q07, radiomics)")
     if args.experiment not in {"segment", "repeat"} and (args.backend != "classical" or args.allow_fallback):
         parser.error("--backend and --allow-fallback are only for segment/repeat")
+    if args.experiment == "q07":
+        if args.config or args.manifest or args.seeds is not None or args.data_seed is not None:
+            parser.error("q07 only accepts --output")
+        run_q07(args.output)
+        print(f"Q07 learned vs DC MRI artifacts: {args.output}")
+        return
     if args.experiment == "radiomics":
         if args.config or args.manifest or args.seeds is not None or args.data_seed is not None:
             parser.error("radiomics only accepts --output")
