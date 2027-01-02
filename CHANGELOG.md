@@ -3,6 +3,12 @@
 All notable changes to `quantitative-medical-imaging` are documented in this file.
 This repository is research software only and is not validated for clinical care.
 
+## [0.4.0] - 2027-01-02
+
+### Added
+- Optional `[torch]` 2-D and patch-based 3-D U-Net baselines (`src/qmi/unet.py`, `QMI-009`–`010`) with pure-NumPy 3-D patch/2-D slice reconstruction helpers and `--backend {classical,unet,auto}` + `--allow-fallback` CLI flags (#10).
+- Full-method prior-art contrast table (`QMI-002` closed for the synthetic/local suite) in `LITERATURE_REVIEW.md` and updated `BENCHMARK_CARD.md` (#9).
+
 ## [0.3.0] - 2027-01-02
 
 ### Added
