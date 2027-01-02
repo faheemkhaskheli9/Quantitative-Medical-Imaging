@@ -3,6 +3,11 @@
 All notable changes to `quantitative-medical-imaging` are documented in this file.
 This repository is research software only and is not validated for clinical care.
 
+## [0.7.0] - 2027-01-02
+
+### Added
+- `Q07` learned vs. data-consistent MRI reconstruction and lesion-erasure/hallucination audit (`qmi run q07`, `src/qmi/q07_reconstruction.py`) comparing `zero_filled`, `tv_dc`, unconstrained `learned_prior` (no k-space DC), and `learned_prior_dc` (with hard k-space DC) across in-distribution and OOD focal-lesion phantoms (#16).
+
 ## [0.6.0] - 2027-01-02
 
 ### Added
