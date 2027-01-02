@@ -22,6 +22,9 @@ def main(argv=None):
     parser.add_argument("--runs", nargs="+", type=Path, help="Completed run directories for view")
     parser.add_argument("--manifest", type=Path, help="Authorized local NIfTI manifest for segment/repeat/q03/q04")
     parser.add_argument("--ensemble-size", type=int, default=5)
+    parser.add_argument("--backend", choices=["classical", "unet", "auto"], default="classical")
+    parser.add_argument("--allow-fallback", action="store_true",
+                        help="Fall back to classical context models if --backend unet is requested without PyTorch")
     parser.add_argument("--seeds", nargs="+", type=int)
     parser.add_argument("--data-seed", type=int)
     args = parser.parse_args(argv)
@@ -35,6 +38,8 @@ def main(argv=None):
         parser.error("--runs is only for view")
     if args.experiment is None:
         parser.error("run requires an experiment (q01, segment, repeat, q03, q04, q05, q06)")
+    if args.experiment not in {"segment", "repeat"} and (args.backend != "classical" or args.allow_fallback):
+        parser.error("--backend and --allow-fallback are only for segment/repeat")
     if args.experiment == "q05":
         if args.config or args.manifest or args.seeds is not None or args.data_seed is not None:
             parser.error("q05 only accepts --output")
@@ -62,14 +67,20 @@ def main(argv=None):
     if args.experiment == "repeat":
         if args.config:
             parser.error("repeat does not accept a q01 config")
-        extra = {"manifest_path": args.manifest} if args.manifest else None
+        extra = {}
+        if args.manifest:
+            extra["manifest_path"] = args.manifest
+        if args.backend != "classical":
+            extra["backend"] = args.backend
+        if args.allow_fallback:
+            extra["fallback_to_classical"] = True
         run_repeated(
             args.output, run_segment, seeds=args.seeds or (17, 18, 19),
             data_seed=17 if args.data_seed is None else args.data_seed,
             group_keys=('mode',),
             metric_keys=('mean_dice', 'mean_absolute_error_ml', 'mean_signed_error_ml'),
             comparator=(0, '2d'),
-            synthetic=not bool(args.manifest), runner_kwargs=extra,
+            synthetic=not bool(args.manifest), runner_kwargs=extra or None,
         )
         print(f"Repeatability artifacts: {args.output}")
         return
@@ -79,7 +90,12 @@ def main(argv=None):
     if args.experiment == "segment":
         if args.config:
             parser.error("segment does not accept a q01 config")
-        run_segment(args.output, args.manifest)
+        run_segment(
+            args.output,
+            args.manifest,
+            backend=args.backend,
+            fallback_to_classical=args.allow_fallback,
+        )
         print(f"Segmentation artifacts: {args.output}")
         return
     if args.manifest:

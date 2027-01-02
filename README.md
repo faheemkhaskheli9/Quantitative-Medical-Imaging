@@ -124,6 +124,13 @@ Generate a self-contained HTML viewer from completed runs:
 qmi view --runs runs/q04-conformal runs/q05-pet runs/q06-toy --output runs/viewer.html
 ```
 
+### Optional `[torch]` 2-D & patch 3-D U-Net baselines (`QMI-009`–`011`)
+
+Install PyTorch via `pip install -e ".[torch]"` and pass `--backend unet` (or `--backend auto`, or `--backend unet --allow-fallback` to record an explicit fallback to classical context models when PyTorch is absent):
+```bash
+qmi run segment --backend auto --output runs/segment-auto
+```
+
 ## License
 
 [MIT](LICENSE)
