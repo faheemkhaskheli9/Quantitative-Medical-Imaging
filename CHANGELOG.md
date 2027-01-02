@@ -3,6 +3,11 @@
 All notable changes to `quantitative-medical-imaging` are documented in this file.
 This repository is research software only and is not validated for clinical care.
 
+## [0.6.0] - 2027-01-02
+
+### Added
+- `QMI-021` quantitative radiomics repeatability and discretization/mask sensitivity benchmark (`qmi run radiomics`, `src/qmi/radiomics.py`) computing first-order + 3-D GLCM texture features across `fixed_bin_width` vs. `fixed_bin_count`, coarse bin width, and 1-voxel mask erosion with phantom-grouped `ICC(2,1)` and within-phantom CV (#14).
+
 ## [0.5.0] - 2027-01-02
 
 ### Added
