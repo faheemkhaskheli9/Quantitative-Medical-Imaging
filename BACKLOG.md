@@ -42,6 +42,10 @@ QMI-016, QMI-017, and QMI-018: IN PROGRESS. Implemented `reconstruction.py` (`ff
 
 QMI-013 (conformalized intervals) and QMI-015 (synthetic Q05): IN PROGRESS. Upgraded `uncertainty.py` (`qmi run q04`) with validation-calibrated split-conformal volumetric intervals (`conformal_abs`, `conformal_bc`, `conformal_adaptive`), fixing raw PI95 under-coverage (`0.17–0.25 → 0.83–1.00`, with `conformal_bc` 35–39% narrower than `conformal_abs`). Implemented `pet.py` (`qmi run q05`: NEMA-like 10–37 mm spheres under paired 4.5 mm vs. 7.5 mm FWHM PSF reconstructions, computing recovery coefficients only when reference activity is supplied). Tests: 27 passed; ruff clean. [Plan and measured results](experiments/phase7_conformal_pet.md). Real MSD CT / QIN-PET-PHANTOM / fastMRI acquisitions, U-Nets, and QMI-002 remain OPEN.
 
+## Implementation status — phase 8 viewer, v0.3.0 release & QMI-002 prior-art gate (2027-01-02)
+
+QMI-002: DONE for the `v0.3.0` synthetic/local suite (external-model and real-CT/PET/MRI cross-checks remain conditional). Added zero-dependency offline HTML research viewer (`qmi view`, `viewer.py`, 29 tests passing), published [CHANGELOG.md](CHANGELOG.md) and `v0.3.0` release with CI wheel-build + installed-CLI verification, added the full-method prior-art contrast table to [LITERATURE_REVIEW.md](LITERATURE_REVIEW.md), and updated [BENCHMARK_CARD.md](BENCHMARK_CARD.md) to `v0.3.0`. Authorized MSD Task09 Spleen CT execution (`--local-file`), optional `[torch]` 2-D/3-D U-Net baselines (`QMI-009`–`011`), real QIN-PET-PHANTOM DICOM audit (`QMI-014`), and fastMRI k-space (`QMI-019`–`020`) remain OPEN.
+
 ## Active implementation cycle — 2026-12-29
 
 **Focus:** Q01, the first geometry/phantom benchmark. This is a six-week portfolio cycle across the three medical research repositories, with approximately 40 focused hours allocated here (weeks 1–2). Estimates assume 4 hours/day, 5 days/week; finish gates rather than claiming completion on a calendar. Task statuses are tracked below; no experiment is complete until verified.
