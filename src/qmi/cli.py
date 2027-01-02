@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from .experiment import DEFAULT_CONFIG, run
+from .pet import run_q05
 from .reconstruction import run_q06
 from .repeated import run_repeated
 from .robustness import run_q03
@@ -13,7 +14,7 @@ from .uncertainty import run_q04
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Quantitative imaging synthetic pilot")
     parser.add_argument("command", choices=["run"])
-    parser.add_argument("experiment", choices=["q01", "segment", "repeat", "q03", "q04", "q06"])
+    parser.add_argument("experiment", choices=["q01", "segment", "repeat", "q03", "q04", "q05", "q06"])
     parser.add_argument("--profile", choices=["toy"], default="toy")
     parser.add_argument("--config", type=Path)
     parser.add_argument("--output", type=Path, default=Path("runs/q01-toy"))
@@ -22,6 +23,12 @@ def main(argv=None):
     parser.add_argument("--seeds", nargs="+", type=int)
     parser.add_argument("--data-seed", type=int)
     args = parser.parse_args(argv)
+    if args.experiment == "q05":
+        if args.config or args.manifest or args.seeds is not None or args.data_seed is not None:
+            parser.error("q05 only accepts --output")
+        run_q05(args.output)
+        print(f"Q05 PET partial-volume artifacts: {args.output}")
+        return
     if args.experiment == "q06":
         if args.config or args.manifest or args.seeds is not None or args.data_seed is not None:
             parser.error("q06 only accepts --output")

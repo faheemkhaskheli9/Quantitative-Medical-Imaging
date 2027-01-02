@@ -113,6 +113,10 @@ Run `qmi run q03 --output runs/q03-toy` for physical spacing and noise perturbat
 
 Run `qmi run q06 --output runs/q06-toy` for centered unitary Cartesian k-space forward/inverse operators and zero-filled FFT vs. TV-regularized reconstruction baselines reporting NMSE, SSIM, k-space data consistency, and focal-lesion ROI bias separately. See [Phase 6 plan and measured results](experiments/phase6_q06_mri.md) and [BENCHMARK_CARD.md](BENCHMARK_CARD.md). Reconstructed magnitudes are arbitrary intensity units, not physical concentrations.
 
+### Conformal volumetric intervals (Q04) and synthetic PET partial-volume recovery (Q05)
+
+`qmi run q04` now calibrates split-conformal volumetric intervals (`conformal_abs`, `conformal_bc`, `conformal_adaptive`) strictly on the validation split alongside raw ensemble intervals. Run `qmi run q05 --output runs/q05-pet` for synthetic NEMA-like PET sphere partial-volume recovery across paired PSF reconstructions. See [Phase 7 plan and measured results](experiments/phase7_conformal_pet.md).
+
 ## License
 
 [MIT](LICENSE)
